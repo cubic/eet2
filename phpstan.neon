@@ -1,0 +1,6 @@
+parameters:
+	level: 8
+	paths:
+		- src
+	# arguments typed only by phpDoc come from configuration and are validated at runtime
+	treatPhpDocTypesAsCertain: false

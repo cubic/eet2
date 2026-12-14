@@ -1,0 +1,49 @@
+{
+	"name": "eet2/client",
+	"description": "Client for the Czech EET 2.0 (evidence tržeb) data interface v4: message building, WS-Security signing, sending and response parsing.",
+	"type": "library",
+	"license": "MIT",
+	"keywords": [
+		"eet",
+		"eet2",
+		"evidence trzeb",
+		"czech",
+		"soap",
+		"ws-security"
+	],
+	"require": {
+		"php": ">=8.1",
+		"ext-dom": "*",
+		"ext-openssl": "*",
+		"ext-curl": "*",
+		"ext-libxml": "*",
+		"ext-mbstring": "*",
+		"psr/log": "^1.1 || ^2.0 || ^3.0"
+	},
+	"require-dev": {
+		"nette/tester": "^2.5",
+		"phpstan/phpstan": "^2.0",
+		"nette/di": "^3.2",
+		"symfony/console": "^6.4 || ^7.0",
+		"doctrine/orm": "^3.4"
+	},
+	"suggest": {
+		"ext-pdo": "for the bundled storage of the sale queue (Eet2\\Queue\\PdoStorage)",
+		"doctrine/orm": "for the storage of the sale queue in entities (Eet2\\Bridges\\Doctrine\\DoctrineStorage)",
+		"nette/di": "for the DI extension Eet2\\Bridges\\NetteDI\\Eet2Extension",
+		"symfony/console": "for the console commands eet2:dispatch, eet2:status, eet2:verify and eet2:cert:renew"
+	},
+	"autoload": {
+		"psr-4": {
+			"Eet2\\": "src/"
+		},
+		"files": [
+			"src/exceptions.php"
+		]
+	},
+	"scripts": {
+		"tester": "tester tests -s -C",
+		"phpstan": "phpstan analyse"
+	},
+	"minimum-stability": "stable"
+}
